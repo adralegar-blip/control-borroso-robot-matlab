@@ -1,0 +1,9 @@
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.mex*
+*.mat
+codegen/
+desktop.ini
+.DS_Store

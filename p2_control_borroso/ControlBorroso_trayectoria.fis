@@ -1,0 +1,72 @@
+[System]
+Name='ControlBorroso_trayectoria'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=2
+NumRules=20
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='E_d'
+Range=[0 15]
+NumMFs=4
+MF1='CERO':'trapmf',[0 0 0.05 0.25]
+MF2='PEQUENA':'trimf',[0.05 0.3 0.8]
+MF3='MEDIA':'trimf',[0.3 1 2.5]
+MF4='GRANDE':'trapmf',[1 2.5 15 15]
+
+[Input2]
+Name='E_theta'
+Range=[-3.14159265358979 3.14159265358979]
+NumMFs=5
+MF1='NEG_GRANDE':'trapmf',[-4 -4 -1.5 -0.6]
+MF2='NEG_PEQ':'trimf',[-1.2 -0.4 0]
+MF3='CERO':'trimf',[-0.2 0 0.2]
+MF4='POS_PEQ':'trimf',[0 0.4 1.2]
+MF5='POS_GRANDE':'trapmf',[0.6 1.5 4 4]
+
+[Output1]
+Name='V'
+Range=[0 2]
+NumMFs=4
+MF1='CERO':'trimf',[0 0 0.15]
+MF2='LENTA':'trimf',[0.1 0.3 0.5]
+MF3='MEDIA':'trimf',[0.3 0.7 1.1]
+MF4='RAPIDA':'trimf',[1 2 2]
+
+[Output2]
+Name='W'
+Range=[-1 1]
+NumMFs=5
+MF1='NEG_GRANDE':'trimf',[-1 -1 -0.4]
+MF2='NEG_PEQ':'trimf',[-0.6 -0.3 0]
+MF3='CERO':'trimf',[-0.1 0 0.1]
+MF4='POS_PEQ':'trimf',[0 0.3 0.6]
+MF5='POS_GRANDE':'trimf',[0.4 1 1]
+
+[Rules]
+1 1, 1 2 (1) : 1
+1 2, 1 2 (1) : 1
+1 3, 2 3 (1) : 1
+1 4, 1 4 (1) : 1
+1 5, 1 4 (1) : 1
+2 1, 1 1 (1) : 1
+2 2, 2 2 (1) : 1
+2 3, 3 3 (1) : 1
+2 4, 2 4 (1) : 1
+2 5, 1 5 (1) : 1
+3 1, 1 1 (1) : 1
+3 2, 3 2 (1) : 1
+3 3, 4 3 (1) : 1
+3 4, 3 4 (1) : 1
+3 5, 1 5 (1) : 1
+4 1, 2 1 (1) : 1
+4 2, 3 2 (1) : 1
+4 3, 4 3 (1) : 1
+4 4, 3 4 (1) : 1
+4 5, 2 5 (1) : 1
